@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Exporter v3",
+  "version": "3.0.0",
+  "description": "Export current ChatGPT conversation to Markdown, HTML, metadata JSON, print-to-PDF page, and MHTML.",
+  "permissions": ["activeTab", "downloads", "tabs", "scripting", "storage", "pageCapture"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*"
+  ],
+  "action": {
+    "default_title": "ChatGPT Exporter v3",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["print.html", "print.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

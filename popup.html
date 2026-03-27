@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>ChatGPT Exporter v3</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>ChatGPT Exporter v3</h1>
+    <p class="desc">导出当前聊天为 Markdown / HTML / metadata.json / PDF / MHTML</p>
+
+    <label class="checkbox">
+      <input type="checkbox" id="autoScroll" checked />
+      <span>导出前自动滚动加载整段聊天</span>
+    </label>
+
+    <label class="checkbox">
+      <input type="checkbox" id="cleanMath" checked />
+      <span>清洗块公式定界符为 $$</span>
+    </label>
+
+    <label class="checkbox">
+      <input type="checkbox" id="includeMetadata" checked />
+      <span>附带 metadata.json</span>
+    </label>
+
+    <div class="buttons single">
+      <button id="exportAll">导出全部（MD + HTML + JSON）</button>
+    </div>
+
+    <div class="buttons two">
+      <button id="exportPdf">导出 PDF</button>
+      <button id="saveMhtml">保存 MHTML</button>
+    </div>
+
+    <div id="status" class="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

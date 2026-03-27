@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>ChatGPT Export Print</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px;
+      line-height: 1.6;
+      color: #111;
+      background: #fff;
+    }
+    h1 {
+      font-size: 28px;
+      margin: 0 0 16px;
+    }
+    .meta {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+    .msg {
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 16px 0;
+      break-inside: avoid;
+    }
+    .role {
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #444;
+    }
+    .content {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    @media print {
+      body {
+        max-width: none;
+        padding: 0;
+      }
+      .msg {
+        border-color: #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script src="print.js"></script>
+</body>
+</html>
